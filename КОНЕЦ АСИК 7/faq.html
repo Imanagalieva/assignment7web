@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airsales - FAQs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cards.css">
+
+  <style>
+    /* FAQ Specific Styles */
+    .faq-search-container {
+      max-width: 100%;
+      margin-bottom: 2rem;
+    }
+    
+    .faq-search-input {
+      border-radius: 50px 0 0 50px;
+      border-right: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .faq-search-btn {
+      border-radius: 0 50px 50px 0;
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+    }
+    
+    .accordion {
+      border: none;
+    }
+    
+    .accordion-item {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 2px 4px var(--shadow);
+      transition: all 0.3s ease;
+    }
+    
+    .accordion-item:hover {
+      box-shadow: 0 4px 8px var(--shadow);
+    }
+    
+    .accordion-header {
+      background-color: var(--card-bg);
+      padding: 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.3s ease;
+    }
+    
+    .accordion-header:hover {
+      background-color: var(--bg-color);
+    }
+    
+    .accordion-header.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .accordion-icon {
+      transition: transform 0.3s ease;
+      font-size: 0.8rem;
+    }
+    
+    .accordion-header.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background-color: var(--card-bg);
+    }
+    
+    .accordion-content.active {
+      max-height: 1000px;
+    }
+    
+    .accordion-content-inner {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .category-btn {
+      border-radius: 25px;
+      padding: 0.5rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .category-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    /* Ensure form elements use theme variables */
+    .faq-search-input {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border-color: var(--border-color);
+    }
+
+    .faq-search-input:focus {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation - Same as index.html -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Main Navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Airsales</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Night Mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="bg-light py-5 text-center">
+    <div class="container">
+      <h1 class="display-4">Frequently Asked Questions</h1>
+      <p class="lead">Find answers to common questions about our services</p>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <!-- Improved Search FAQ Section -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="faq-search-container">
+          <h2 class="text-center mb-4">Search FAQs</h2>
+          <div class="input-group input-group-lg mb-4">
+            <input type="text" class="form-control faq-search-input" id="faqSearch" placeholder="Type your question here...">
+            <button class="btn btn-primary faq-search-btn" id="searchFaqBtn" type="button">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Categories -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <h2 class="text-center mb-4">Browse by Category</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <button class="btn btn-outline-primary category-btn active" data-category="all">All Questions</button>
+          <button class="btn btn-outline-primary category-btn" data-category="booking">Booking</button>
+          <button class="btn btn-outline-primary category-btn" data-category="payment">Payment</button>
+          <button class="btn btn-outline-primary category-btn" data-category="changes">Changes & Cancellations</button>
+          <button class="btn btn-outline-primary category-btn" data-category="technical">Technical Support</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="accordion" id="faqAccordion">
+      <!-- Booking Questions -->
+      <div class="accordion-item" data-category="booking">
+        <div class="accordion-header">
+          How do I book a flight?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>You can book a flight by using our search page. Enter your departure and destination cities, select your travel dates, and click "Find" to see available flights.</p>
+            <p><strong>Steps to book:</strong></p>
+            <ol>
+              <li>Visit our homepage and enter your travel details</li>
+              <li>Browse through available flights and select your preferred option</li>
+              <li>Enter passenger details and contact information</li>
+              <li>Proceed to payment and confirm your booking</li>
+              <li>You'll receive a confirmation email with your e-ticket</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      
+      <div class="accordion-item" data-category="booking">
+        <div class="accordion-header">
+          How far in advance should I book my flight?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>For domestic flights, we recommend booking 6-8 weeks in advance for the best prices. For international flights, 3-4 months in advance is ideal.</p>
+            <p><strong>Best booking times:</strong></p>
+            <ul>
+              <li>Domestic flights: 6-8 weeks before travel</li>
+              <li>International flights: 3-4 months before travel</li>
+              <li>Last-minute deals: 1-2 weeks before travel (limited availability)</li>
+              <li>Holiday travel: 4-6 months in advance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Questions -->
+      <div class="accordion-item" data-category="payment">
+        <div class="accordion-header">
+          What payment methods do you accept?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>We accept all major credit cards (Visa, MasterCard, Kaspi Gold), PayPal, and bank transfers for flight bookings.</p>
+            <p><strong>Accepted payment methods:</strong></p>
+            <ul>
+              <li>Credit Cards: Visa, MasterCard, American Express</li>
+              <li>Digital Wallets: PayPal, Apple Pay, Google Pay</li>
+              <li>Bank Transfers: Available for selected countries</li>
+              <li>Local Payment Methods: Kaspi Gold, and other regional options</li>
+            </ul>
+            <p>All payments are processed securely through encrypted connections.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-category="payment">
+        <div class="accordion-header">
+          Is my payment information secure?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>Yes, we take your security seriously. We use industry-standard SSL encryption to protect all your personal and payment information.</p>
+            <p><strong>Security features:</strong></p>
+            <ul>
+              <li>256-bit SSL encryption for all transactions</li>
+              <li>PCI DSS compliant payment processing</li>
+              <li>No storage of sensitive payment data on our servers</li>
+              <li>Regular security audits and updates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Changes & Cancellations -->
+      <div class="accordion-item" data-category="changes">
+        <div class="accordion-header">
+          Can I change or cancel my booking?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>Yes, you can change or cancel your booking depending on the fare rules. Please contact our support team through the contact form for assistance.</p>
+            <p><strong>Change and cancellation policies:</strong></p>
+            <ul>
+              <li>Flexible fares: Free changes and cancellations up to 24 hours before departure</li>
+              <li>Standard fares: Changes allowed with fee, cancellations with partial refund</li>
+              <li>Basic fares: No changes allowed, cancellations with credit voucher</li>
+              <li>Same-day changes: Subject to availability and additional fees</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-category="changes">
+        <div class="accordion-header">
+          What is your refund policy?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>Refund policies vary by fare type and airline. Generally, refunds are processed within 7-14 business days.</p>
+            <p><strong>Refund processing times:</strong></p>
+            <ul>
+              <li>Credit card refunds: 7-10 business days</li>
+              <li>PayPal refunds: 3-5 business days</li>
+              <li>Bank transfer refunds: 10-14 business days</li>
+              <li>Airline vouchers: Immediate issuance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Support -->
+      <div class="accordion-item" data-category="technical">
+        <div class="accordion-header">
+          The website is not loading properly. What should I do?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>If you're experiencing technical issues, try these troubleshooting steps:</p>
+            <ol>
+              <li>Refresh the page or try closing and reopening your browser</li>
+              <li>Clear your browser cache and cookies</li>
+              <li>Try using a different browser (Chrome, Firefox, Safari, Edge)</li>
+              <li>Check your internet connection</li>
+              <li>Disable any browser extensions or ad blockers temporarily</li>
+              <li>If problems persist, contact our technical support team</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-category="technical">
+        <div class="accordion-header">
+          I didn't receive my confirmation email. What should I do?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>If you haven't received your confirmation email within 30 minutes of booking:</p>
+            <ol>
+              <li>Check your spam or junk mail folder</li>
+              <li>Verify the email address you provided during booking</li>
+              <li>Contact our customer support with your booking reference number</li>
+              <li>We can resend the confirmation email or provide alternative verification</li>
+            </ol>
+            <p>You can also access your booking through "My Trips" section on our website.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Questions -->
+      <div class="accordion-item" data-category="booking">
+        <div class="accordion-header">
+          Do you offer travel insurance?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>Yes, we offer optional travel insurance during the booking process. This can protect you against trip cancellations, medical emergencies, and other travel-related issues.</p>
+            <p><strong>Insurance coverage includes:</strong></p>
+            <ul>
+              <li>Trip cancellation and interruption</li>
+              <li>Medical expenses and emergency evacuation</li>
+              <li>Lost or delayed baggage</li>
+              <li>Flight delays and missed connections</li>
+              <li>24/7 emergency assistance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-category="changes">
+        <div class="accordion-header">
+          What should I do if my flight is delayed?
+          <span class="accordion-icon">▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>In case of flight delays, we recommend contacting the airline directly. You can also reach out to our support team for assistance with rebooking options.</p>
+            <p><strong>Steps to take during delays:</strong></p>
+            <ol>
+              <li>Check the airline's website or app for updated departure times</li>
+              <li>Contact the airline directly for information and assistance</li>
+              <li>If the delay is significant, check your eligibility for compensation</li>
+              <li>Contact our support team for help with alternative arrangements</li>
+              <li>Keep all receipts for additional expenses (meals, accommodation)</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Still Have Questions -->
+    <section class="text-center py-5 bg-light rounded mt-5">
+      <h2 class="mb-3">Still Have Questions?</h2>
+      <p class="lead mb-4">Can't find the answer you're looking for? Our support team is here to help.</p>
+      <a href="contact.html" class="btn btn-primary btn-lg">Contact Support</a>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <div class="container">
+      <p class="mb-0">© 2025 Team Airsales — Raushan Imangaliyeva & Kuandyk Anissa</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // FAQ Search Functionality
+    document.getElementById('searchFaqBtn').addEventListener('click', function() {
+      const searchTerm = document.getElementById('faqSearch').value.toLowerCase();
+      const accordionItems = document.querySelectorAll('.accordion-item');
+      let foundResults = false;
+      
+      accordionItems.forEach(item => {
+        const question = item.querySelector('.accordion-header').textContent.toLowerCase();
+        const answer = item.querySelector('.accordion-content-inner').textContent.toLowerCase();
+        
+        if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+          item.style.display = 'block';
+          foundResults = true;
+          
+          // Auto-open matching items
+          if (searchTerm) {
+            item.querySelector('.accordion-content').classList.add('active');
+            item.querySelector('.accordion-header').classList.add('active');
+          }
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      
+      if (!foundResults && searchTerm) {
+        alert('No results found for: "' + searchTerm + '". Try different keywords or browse by category.');
+      }
+    });
+
+    // Search on Enter key
+    document.getElementById('faqSearch').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        document.getElementById('searchFaqBtn').click();
+      }
+    });
+
+    // FAQ Category Filtering
+    document.querySelectorAll('.category-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        const category = this.getAttribute('data-category');
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        
+        // Clear search when changing categories
+        document.getElementById('faqSearch').value = '';
+      });
+    });
+
+    // FAQ Accordion Functionality
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const isActive = content.classList.contains('active');
+        
+        // Close all other accordion items
+        if (!isActive) {
+          document.querySelectorAll('.accordion-content').forEach(item => {
+            item.classList.remove('active');
+          });
+          document.querySelectorAll('.accordion-header').forEach(item => {
+            item.classList.remove('active');
+          });
+        }
+        
+        // Toggle clicked item
+        content.classList.toggle('active');
+        header.classList.toggle('active');
+      });
+    });
+  </script>
+  <script>
+    // Simple theme toggle for FAQ page
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('themeToggle');
+      
+      if (themeToggle) {
+        // Click handler
+        themeToggle.addEventListener('click', function() {
+          const isNightMode = document.body.classList.toggle('night-mode');
+          
+          // Update button text and icon
+          const themeIcon = document.getElementById('themeIcon');
+          const themeText = document.getElementById('themeText');
+          
+          if (isNightMode) {
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Day Mode';
+            localStorage.setItem('airsales-theme', 'dark');
+          } else {
+            themeIcon.textContent = '🌙';
+            themeText.textContent = 'Night Mode';
+            localStorage.setItem('airsales-theme', 'light');
+          }
+        });
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('airsales-theme');
+        if (savedTheme === 'dark') {
+          document.body.classList.add('night-mode');
+          document.getElementById('themeIcon').textContent = '☀️';
+          document.getElementById('themeText').textContent = 'Day Mode';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

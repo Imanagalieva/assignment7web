@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airsales - Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <style>
+    .spinner-border-sm {
+      width: 1rem;
+      height: 1rem;
+      border-width: 2px;
+    }
+    .copy-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #0d6efd;
+      font-size: 1.2rem;
+      margin-left: 8px;
+      transition: all 0.3s ease;
+    }
+    .copy-btn:hover {
+      transform: scale(1.1);
+    }
+    .tooltip-custom {
+      position: absolute;
+      background: #198754;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      top: -30px;
+      right: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .tooltip-custom.show {
+      opacity: 1;
+    }
+
+    /* Elegant contact page styles */
+    .contact-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 15px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-info-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      height: 100%;
+    }
+
+    .contact-item {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e9ecef;
+      transition: transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(5px);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .contact-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+      padding: 0.8rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .contact-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-details {
+      color: #6c757d;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Elegant form styles */
+    .contact-form-container {
+      background: white;
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      height: 100%;
+    }
+
+    .form-label {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      display: block;
+      color: #2c3e50;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .form-control:focus {
+      border-color: #4dabf7;
+      box-shadow: 0 0 0 0.2rem rgba(77, 171, 247, 0.15);
+      background: white;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      width: 100%;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Section headers */
+    .section-header {
+      color: #2c3e50;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 2px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e9ecef, transparent);
+      margin: 2rem 0;
+    }
+
+    /* Success message */
+    .alert-success {
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+      color: white;
+      font-weight: 500;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .contact-section {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      
+      .contact-info-card,
+      .contact-form-container {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Main Navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Airsales</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Night Mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Заголовок -->
+  <header class="bg-light py-5 text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold text-dark mb-3">Contact Us</h1>
+      <p class="lead text-muted">We're here to help you with any questions or concerns</p>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <div class="contact-section fade-in">
+      <div class="row">
+        <!-- Контактная информация -->
+        <div class="col-lg-5 mb-4">
+          <div class="contact-info-card">
+            <h2 class="section-header">Get in Touch</h2>
+
+            <!-- Email -->
+            <div class="contact-item position-relative">
+              <div class="contact-icon">✉️</div>
+              <h4 class="contact-title">Email</h4>
+              <div class="contact-details d-flex align-items-center">
+                <span id="emailToCopy">support@airsales.com</span>
+                <button class="copy-btn" id="copyBtn" title="Copy to clipboard">📋</button>
+                <div id="copyTooltip" class="tooltip-custom">Copied!</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Address -->
+            <div class="contact-item">
+              <div class="contact-icon" style="background: linear-gradient(135deg, #fd7e14 0%, #f76707 100%);">📍</div>
+              <h4 class="contact-title">Address</h4>
+              <p class="contact-details">123 Travel Street, Astana, Kazakhstan</p>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-item">
+              <div class="contact-icon" style="background: linear-gradient(135deg, #40c057 0%, #2f9e44 100%);">📞</div>
+              <h4 class="contact-title">Phone</h4>
+              <p class="contact-details">+7 (777) 123-4567</p>
+            </div>
+
+            <!-- Support Hours -->
+            <div class="contact-item">
+              <div class="contact-icon" style="background: linear-gradient(135deg, #ffd43b 0%, #fcc419 100%);">🕒</div>
+              <h4 class="contact-title">Support Hours</h4>
+              <p class="contact-details">24/7 Customer Support</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Форма -->
+        <div class="col-lg-7">
+          <div class="contact-form-container">
+            <h2 class="section-header">Send us a Message</h2>
+
+            <form id="contactForm">
+              <div class="mb-4">
+                <label for="name" class="form-label">Full Name *</label>
+                <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="mb-4">
+                <label for="message" class="form-label">Message *</label>
+                <textarea id="message" class="form-control" placeholder="Tell us how we can help you..." rows="5" required></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label for="email" class="form-label">Email *</label>
+                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+              </div>
+
+              <!-- Spinner button -->
+              <button type="submit" class="btn btn-primary mt-3" id="submitBtn">
+                Send Message
+              </button>
+            </form>
+
+            <div id="successMessage" class="alert alert-success mt-4" style="display:none;">
+              <strong>Success!</strong> Your message has been sent successfully. We'll get back to you soon.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-4 fade-in">
+    <div class="container">
+      <p class="mb-0">© 2025 Team Airsales — Raushan Imangaliyeva & Kuandyk Anissa</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // === Fade-in Animation ===
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("header, main, footer").forEach(el => {
+        el.classList.add("fade-in");
+      });
+    });
+
+    // --- Copy to Clipboard ---
+    const copyBtn = document.getElementById("copyBtn");
+    const tooltip = document.getElementById("copyTooltip");
+    const emailText = document.getElementById("emailToCopy");
+
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(emailText.textContent).then(() => {
+        copyBtn.textContent = "✅";
+        tooltip.classList.add("show");
+        setTimeout(() => {
+          tooltip.classList.remove("show");
+          copyBtn.textContent = "📋";
+        }, 1500);
+      });
+    });
+
+    // --- Loading spinner on submit ---
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Sending your message...
+      `;
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+        document.getElementById("successMessage").style.display = "block";
+        form.reset();
+
+        // Используем функцию уведомлений из main.js
+        if (typeof showNotification === 'function') {
+          showNotification('Your message has been sent successfully! We will respond within 24 hours.', 'success');
+        }
+
+        setTimeout(() => {
+          document.getElementById("successMessage").style.display = "none";
+        }, 5000);
+      }, 2000);
+    });
+
+    // Добавляем класс для кликабельных изображений
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('img').forEach(img => {
+        img.classList.add('clickable-image');
+      });
+    });
+  </script>
+</body>
+</html>

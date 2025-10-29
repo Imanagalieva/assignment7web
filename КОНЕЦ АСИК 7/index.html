@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airsales - Interactive Flight Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <style>
+    /* === Минимальные эффекты и анимации === */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .read-more-content {
+      max-height: 80px;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .read-more-content.expanded {
+      max-height: 500px;
+    }
+
+    /* === Search Demo Styles === */
+    .search-wrap {
+      position: relative;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    #search {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #007bff;
+      border-radius: 25px;
+      font-size: 16px;
+    }
+
+    .suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: none;
+      z-index: 9999;
+    }
+
+    .suggestions li {
+      padding: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+
+    .suggestions li:hover {
+      background: #f8f9fa;
+    }
+
+    .suggestions li:last-child {
+      border-bottom: none;
+    }
+
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #e9ecef;
+      z-index: 1001;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #007bff;
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .item {
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+
+    .faq {
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+
+    .faq h3 {
+      margin-top: 0;
+      color: #495057;
+    }
+
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Main Navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Airsales</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Night Mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Основной контент -->
+  <header class="container text-center my-5 px-3 fade-in">
+    <h1 class="display-4">Find Your Perfect Flight</h1>
+    <p class="lead">Discover the best deals and destinations around the world</p>
+    <p id="personalGreeting" class="lead fw-bold text-primary"></p>
+  </header>
+
+  <!-- Search Section -->
+  <section class="container mb-5 fade-in">
+    <h2 class="text-center mb-4">Search & Filter</h2>
+    <div class="search-wrap">
+      <input id="search" type="text" placeholder="Search... (products, blogs, FAQ)" autocomplete="off">
+      <ul id="suggestions" class="suggestions"></ul>
+    </div>
+  </section>
+
+  <!-- Progress Bar -->
+  <div id="progressBar" aria-hidden="true"><div class="progress-fill"></div></div>
+
+  <!-- Searchable Content -->
+  <section class="container mb-5 fade-in">
+    <h2>Products</h2>
+    <ul id="product-list" class="list">
+      <li class="item searchable">Wireless Headphones</li>
+      <li class="item searchable">USB-C Charger</li>
+      <li class="item searchable">Gaming Mouse</li>
+      <li class="item searchable">Mechanical Keyboard</li>
+      <li class="item searchable">Smartphone Case</li>
+      <li class="item searchable">4K Monitor</li>
+    </ul>
+  </section>
+
+  <section class="container mb-5 fade-in">
+    <h2>Blogs / News</h2>
+    <ul id="blog-list" class="list">
+      <li class="item searchable">How to Speed Up Your Workflow</li>
+      <li class="item searchable">Top 10 JavaScript Libraries in 2025</li>
+      <li class="item searchable">Accessibility: Small Changes, Big Impact</li>
+      <li class="item searchable">Design Trends: Colorful Gradients</li>
+    </ul>
+  </section>
+
+  <section class="container mb-5 fade-in">
+    <h2>FAQ</h2>
+    <div class="faq searchable">
+      <h3>How to return an item?</h3>
+      <p>To return an item, contact support within 14 days and attach your receipt.</p>
+    </div>
+
+    <div class="faq searchable">
+      <h3>How to enable power saving mode?</h3>
+      <p>Settings → Battery → Enable power saving mode.</p>
+    </div>
+
+    <div class="faq searchable">
+      <h3>What payment methods are available?</h3>
+      <p>We accept Visa/Mastercard, PayPal, and bank transfers.</p>
+    </div>
+  </section>
+
+  <!-- Уведомления -->
+  <section class="container mb-4 text-center fade-in">
+    <div id="notificationContainer"></div>
+    <button id="addNotificationBtn" class="btn btn-info btn-sm mt-2">Add Sample Notification</button>
+  </section>
+
+  <!-- Основные кнопки -->
+  <section class="container mb-5 text-center fade-in">
+    <button class="btn btn-primary btn-lg me-2" id="subscribeBtn">Subscribe for Deals</button>
+    <button class="btn btn-warning btn-lg me-2" id="colorBtn">Change Background Color</button>
+    <button class="btn btn-success btn-lg me-2" id="showTimeBtn">Show Current Time</button>
+    <button class="btn btn-secondary btn-lg" id="dynamicTextBtn">Change Welcome Text</button>
+  </section>
+
+  <!-- Дата и время -->
+  <section class="container mb-5 text-center fade-in">
+    <div class="datetime-display" id="datetime"></div>
+    <div id="currentTimeDisplay" class="current-time-display" style="display: none;"></div>
+  </section>
+
+  <!-- Попап подписки -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+      <button class="close-btn" id="closePopup">&times;</button>
+      <h2 class="text-center mb-4">Subscribe for Exclusive Deals</h2>
+      <form id="subscriptionForm">
+        <div class="mb-3">
+          <label for="subName" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="subName" placeholder="Your Name" required>
+          <div class="invalid-feedback">Please enter your name.</div>
+        </div>
+        <div class="mb-3">
+          <label for="subEmail" class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="subEmail" placeholder="name@example.com" required>
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="newsletter" required>
+          <label class="form-check-label" for="newsletter">
+            I agree to receive promotional emails
+          </label>
+          <div class="invalid-feedback">You must agree to receive emails.</div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Subscribe Now</button>
+      </form>
+      <div id="subscriptionSuccess" class="alert alert-success mt-3" style="display: none;">
+        Thank you for subscribing! You'll receive our best deals soon.
+      </div>
+    </div>
+  </div>
+
+  <!-- Три Read More в ряд -->
+  <section class="container mb-5 fade-in">
+    <h2 class="text-center mb-4">Travel Information</h2>
+    <div class="read-more-row">
+      <div class="card read-more-card">
+        <div class="card-body">
+          <h3>Travel Tips</h3>
+          <div class="read-more-content" id="readMore1">
+            <p>Planning your trip can be exciting! Here are some essential tips to make your journey smoother...</p>
+            <p>Always check your passport validity, research local customs, pack light but smart, and keep digital copies of important documents.</p>
+            <p>Don't forget travel insurance and notify your bank about your travel plans to avoid card issues abroad.</p>
+          </div>
+          <button class="btn btn-outline-primary mt-3 read-more-btn" data-target="readMore1">Read More</button>
+        </div>
+      </div>
+      
+      <div class="card read-more-card">
+        <div class="card-body">
+          <h3>Flight Booking</h3>
+          <div class="read-more-content" id="readMore2">
+            <p>Booking flights can be tricky. Here's how to get the best deals...</p>
+            <p>Book 6-8 weeks in advance for domestic flights and 3-4 months for international. Use incognito mode to avoid price hikes.</p>
+            <p>Consider flexible dates and nearby airports. Sign up for fare alerts and be ready to book when prices drop.</p>
+          </div>
+          <button class="btn btn-outline-primary mt-3 read-more-btn" data-target="readMore2">Read More</button>
+        </div>
+      </div>
+      
+      <div class="card read-more-card">
+        <div class="card-body">
+          <h3>Packing Guide</h3>
+          <div class="read-more-content" id="readMore3">
+            <p>Smart packing can save you time and money. Here's our guide...</p>
+            <p>Use packing cubes to organize, roll clothes to save space, and pack versatile items that can be mixed and matched.</p>
+            <p>Remember to leave room for souvenirs and always pack essential medications in your carry-on.</p>
+          </div>
+          <button class="btn btn-outline-primary mt-3 read-more-btn" data-target="readMore3">Read More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Рейтинг -->
+  <section class="container mb-5 text-center fade-in">
+    <h3>Rate Our Service</h3>
+    <div class="rating-stars" id="ratingStars">
+      <span class="star" data-rating="1">★</span>
+      <span class="star" data-rating="2">★</span>
+      <span class="star" data-rating="3">★</span>
+      <span class="star" data-rating="4">★</span>
+      <span class="star" data-rating="5">★</span>
+    </div>
+    <div id="ratingValue" class="mt-2"></div>
+  </section>
+
+  <!-- Случайные факты -->
+  <section class="container mb-5 text-center fade-in">
+    <button class="btn btn-info btn-lg" id="randomFactBtn">Show Random Travel Fact</button>
+    <div id="randomFact" class="mt-3"></div>
+  </section>
+
+  <!-- Карусель -->
+  <section class="container mb-5 fade-in">
+    <h2 class="text-center mb-4">Explore Destinations</h2>
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://picsum.photos/id/1015/1200/500" class="d-block w-100 clickable-image" alt="Mountain destination">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/id/1025/1200/500" class="d-block w-100 clickable-image" alt="City destination">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/id/1035/1200/500" class="d-block w-100 clickable-image" alt="Beach destination">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Популярные направления -->
+  <section class="container mb-5 px-3 fade-in">
+    <h2 class="text-center mb-4">Popular Destinations</h2>
+    <div class="row g-4" id="flightDealsContainer">
+      <!-- Flight deals will be loaded here by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="bg-dark text-white text-center py-3 fade-in">
+    <div class="container">© 2025 Team Airsales — Raushan Imangaliyeva & Kuandyk Anissa</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // === Fade-in Animation ===
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("header, section, footer").forEach(el => {
+        el.classList.add("fade-in");
+      });
+    });
+
+    // === Personal Greeting ===
+    window.addEventListener("load", () => {
+      const name = localStorage.getItem("username") || prompt("Welcome! What's your name?");
+      if (name) {
+        localStorage.setItem("username", name);
+        document.getElementById("personalGreeting").textContent = `Hello, ${name}! ✈️`;
+      }
+    });
+
+    // === Smooth Read More Toggle ===
+    document.querySelectorAll(".read-more-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        target.classList.toggle("expanded");
+        btn.textContent = target.classList.contains("expanded") ? "Read Less" : "Read More";
+      });
+    });
+
+    // === jQuery Search Functionality ===
+    $(document).ready(function() {
+      // Task 4: Scroll Progress Bar
+      function updateProgressBar() {
+        const winHeight = $(window).height();
+        const docHeight = $(document).height();
+        const scrollTop = $(window).scrollTop();
+        const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+        $('.progress-fill').width(scrollPercent + '%');
+      }
+
+      $(window).on('scroll', updateProgressBar);
+      updateProgressBar();
+
+      // Task 1: Real-time Search and Live Filter
+      $('#search').on('keyup', function() {
+        const query = $(this).val().toLowerCase().trim();
+        const suggestions = $('#suggestions');
+        
+        suggestions.empty().hide();
+
+        if (query.length > 0) {
+          // Filter items and collect suggestions
+          $('.searchable').each(function() {
+            const $el = $(this);
+            const text = $el.text().toLowerCase();
+            
+            if (text.includes(query)) {
+              // Show matching items
+              $el.show();
+              
+              // Task 3: Search Highlighting
+              const regex = new RegExp(`(${query})`, 'gi');
+              const highlighted = $el.html().replace(regex, '<span class="highlight">$1</span>');
+              $el.html(highlighted);
+              
+              // Task 2: Autocomplete Search Suggestions
+              suggestions.append(`<li>${$el.text().substring(0, 50)}...</li>`);
+            } else {
+              $el.hide();
+              $el.find('.highlight').contents().unwrap();
+            }
+          });
+
+          // Show suggestions if we have matches
+          if (suggestions.children().length > 0) {
+            suggestions.show();
+          }
+        } else {
+          // Show all items and remove highlights when search is empty
+          $('.searchable').show();
+          $('.searchable .highlight').contents().unwrap();
+        }
+      });
+
+      // Task 2: Autocomplete Suggestion Click Handler
+      $('#suggestions').on('click', 'li', function() {
+        $('#search').val($(this).text().replace('...', ''));
+        $('#search').trigger('keyup');
+        $('#suggestions').hide();
+      });
+
+      // Hide suggestions when clicking outside
+      $(document).on('click', function(e) {
+        if (!$(e.target).closest('.search-wrap').length) {
+          $('#suggestions').hide();
+        }
+      });
+    });
+  </script>
+
+  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
